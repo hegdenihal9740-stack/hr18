@@ -1,0 +1,10 @@
+[
+{"capability":"code","source":"hr-main.zip","outcome":"migrate","status":"done","next_action":null},
+{"capability":"schema","source":"drizzle migrations","outcome":"migrate","status":"done","next_action":null},
+{"capability":"records","source":"seed rows only","outcome":"migrate","status":"partial","next_action":"Seed employees imported; request real employee/leave/payroll exports"},
+{"capability":"auth identities","source":"user_roles (no sign-in UI in source)","outcome":"migrate","status":"pending","next_action":"Request user + role export if any HR accounts existed"},
+{"capability":"authorization","source":"has_role RLS","outcome":"migrate","status":"done","next_action":null},
+{"capability":"storage, schedules, webhooks, payments, email, AI","source":"none detected","outcome":"n/a","status":"verified","next_action":null},
+{"capability":"secrets","source":"none needed","outcome":"n/a","status":"verified","next_action":null},
+{"capability":"verification","source":"tests + preview","outcome":"verify","status":"verified","next_action":null}
+]

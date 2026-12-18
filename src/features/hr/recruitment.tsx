@@ -8,9 +8,7 @@ import {
   MessageCircle,
   Mail,
   UserPlus,
-  Send,
 } from "lucide-react";
-import { openOfferLetter } from "./offer-letter";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
@@ -70,6 +68,7 @@ export function RecruitmentBoard({
   } | null>(null);
   const [pendingHire, setPendingHire] = useState<Candidate | null>(null);
   const [interviewDate, setInterviewDate] = useState("");
+  const [interviewTime, setInterviewTime] = useState("");
   const visibleCandidates = candidates.filter((candidate) =>
     visibleStages.includes(candidate.stage),
   );
@@ -114,20 +113,12 @@ export function RecruitmentBoard({
     hire(pendingHire);
     setPendingHire(null);
   }
-  function sendOffer(candidate: Candidate) {
-    const job = jobs.find((j) => j.id === candidate.jobId);
-    openOfferLetter(candidate, job?.title ?? "the role", job?.department ?? "");
-    setCandidates((old) =>
-      old.map((c) =>
-        c.id === candidate.id && c.offer === "Pending" ? { ...c, offer: "Sent" } : c,
-      ),
-    );
-    logActivity("Prepared offer letter", `${candidate.name} · ${job?.title ?? ""}`);
-  }
   function requestMove(candidate: Candidate) {
     const next = stages[stages.indexOf(candidate.stage) + 1];
     if (!next || next === "Hired" || next === "Rejected" || candidate.employeeId) return;
-    setInterviewDate(next === "Interview" ? candidate.interview : "");
+    const [date = "", time = ""] = next === "Interview" ? candidate.interview.split("T") : [];
+    setInterviewDate(date);
+    setInterviewTime(time);
     setPendingMove({
       candidateId: candidate.id,
       candidateName: candidate.name,
@@ -137,7 +128,7 @@ export function RecruitmentBoard({
   }
   function confirmMove() {
     if (!pendingMove) return;
-    if (pendingMove.to === "Interview" && !interviewDate) {
+    if (pendingMove.to === "Interview" && (!interviewDate || !interviewTime)) {
       toast.error("Choose an interview date and time before moving the candidate.");
       return;
     }
@@ -153,7 +144,10 @@ export function RecruitmentBoard({
           ? {
               ...item,
               stage: pendingMove.to,
-              interview: pendingMove.to === "Interview" ? interviewDate : item.interview,
+              interview:
+                pendingMove.to === "Interview"
+                  ? `${interviewDate}T${interviewTime}`
+                  : item.interview,
             }
           : item,
       ),
@@ -162,6 +156,7 @@ export function RecruitmentBoard({
     toast.success(`${candidate.name} moved to ${pendingMove.to}.`);
     setPendingMove(null);
     setInterviewDate("");
+    setInterviewTime("");
   }
   function add(event: FormEvent) {
     event.preventDefault();
@@ -239,26 +234,20 @@ export function RecruitmentBoard({
               Move to {nextStage} <ArrowRight size={14} />
             </Button>
           )}
-          {candidate.stage === "Offer" && (
+          {candidate.stage === "Offer" && !candidate.employeeId && (
             <Button
-              size="icon"
-              variant="ghost"
-              title={`Send offer letter to ${candidate.name}`}
-              aria-label={`Send offer letter to ${candidate.name}`}
-              onClick={() => sendOffer(candidate)}
-            >
-              <Send size={16} />
-            </Button>
-          )}
-          {canConvert(candidate) && (
-            <Button
-              size="icon"
-              variant="ghost"
-              title={`Hire ${candidate.name}`}
+              variant="outline"
+              className="ats-advance-button"
+              title={
+                canConvert(candidate)
+                  ? `Hire ${candidate.name}`
+                  : `Offer must be accepted before hiring ${candidate.name}`
+              }
               aria-label={`Hire ${candidate.name}`}
+              disabled={!canConvert(candidate)}
               onClick={() => setPendingHire(candidate)}
             >
-              <UserPlus size={16} />
+              Move to Hired <ArrowRight size={14} />
             </Button>
           )}
           {candidate.stage === "Hired" && <span className="hr-status">Employee</span>}
@@ -408,6 +397,7 @@ export function RecruitmentBoard({
           if (!open) {
             setPendingMove(null);
             setInterviewDate("");
+            setInterviewTime("");
           }
         }}
       >
@@ -424,16 +414,28 @@ export function RecruitmentBoard({
             </DialogDescription>
           </DialogHeader>
           {pendingMove?.to === "Interview" && (
-            <div className="hr-field">
-              <label htmlFor="candidate-interview-date">Interview date &amp; time</label>
-              <input
-                autoFocus
-                id="candidate-interview-date"
-                type="datetime-local"
-                required
-                value={interviewDate}
-                onChange={(event) => setInterviewDate(event.target.value)}
-              />
+            <div className="hr-form-grid">
+              <div className="hr-field">
+                <label htmlFor="candidate-interview-date">Interview date</label>
+                <input
+                  autoFocus
+                  id="candidate-interview-date"
+                  type="date"
+                  required
+                  value={interviewDate}
+                  onChange={(event) => setInterviewDate(event.target.value)}
+                />
+              </div>
+              <div className="hr-field">
+                <label htmlFor="candidate-interview-time">Interview time</label>
+                <input
+                  id="candidate-interview-time"
+                  type="time"
+                  required
+                  value={interviewTime}
+                  onChange={(event) => setInterviewTime(event.target.value)}
+                />
+              </div>
             </div>
           )}
           <div className="hr-actions">
@@ -443,13 +445,14 @@ export function RecruitmentBoard({
               onClick={() => {
                 setPendingMove(null);
                 setInterviewDate("");
+                setInterviewTime("");
               }}
             >
               Cancel
             </Button>
             <Button
               type="button"
-              disabled={pendingMove?.to === "Interview" && !interviewDate}
+              disabled={pendingMove?.to === "Interview" && (!interviewDate || !interviewTime)}
               onClick={confirmMove}
             >
               Confirm move to {pendingMove?.to}

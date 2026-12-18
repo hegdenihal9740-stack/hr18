@@ -525,11 +525,9 @@ describe("Native HR interactions", () => {
     });
 
     await waitFor(() => {
-      expect(
-        screen.getByLabelText("Employee ID").querySelector('option[value="1"]'),
-      ).not.toBeNull();
+      expect(screen.getByLabelText("Employee").querySelector('option[value="1"]')).not.toBeNull();
     });
-    fireEvent.change(screen.getByLabelText("Employee ID"), { target: { value: "1" } });
+    fireEvent.change(screen.getByLabelText("Employee"), { target: { value: "1" } });
     fireEvent.click(screen.getByLabelText("Grant access to the Finance module"));
     fireEvent.click(screen.getByLabelText("Grant access to Finance: Dashboard"));
     fireEvent.click(screen.getByLabelText("Grant access to Finance: Financial Reports"));
@@ -700,7 +698,7 @@ describe("Native HR interactions", () => {
       ),
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "Day-wise check-in / check-out" }));
+    fireEvent.click(screen.getByRole("button", { name: "Day-wise" }));
     const daywiseTable = dialog.querySelector(".attendance-daywise-table");
     expect(daywiseTable).toBeInTheDocument();
     expect(daywiseTable).toHaveTextContent("Check in");
@@ -712,7 +710,7 @@ describe("Native HR interactions", () => {
     expect(halfDayRow?.textContent).toContain("09:07");
     expect(halfDayRow?.textContent).toContain("12:00");
 
-    fireEvent.click(screen.getByRole("button", { name: "Back to calendar" }));
+    fireEvent.click(screen.getByRole("button", { name: "Calendar" }));
     expect(dialog.querySelector(".attendance-daywise-table")).not.toBeInTheDocument();
     expect(dialog.querySelector(".attendance-calendar-grid")).toBeInTheDocument();
   });

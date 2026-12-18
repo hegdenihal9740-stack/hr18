@@ -399,9 +399,6 @@ export function EmployeesPage() {
               Clear filters
             </button>
           )}
-          <span className="hr-keyboard-hint">
-            <kbd>/</kbd> Search
-          </span>
         </div>
         <div className="hr-table-scroll employee-table-scroll">
           <table className="hr-table">

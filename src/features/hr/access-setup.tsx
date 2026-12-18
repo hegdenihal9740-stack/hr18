@@ -16,6 +16,12 @@ import {
 } from "./context";
 import { useEmployees } from "./db";
 
+const moduleDescriptions: Record<EmployeeModule, string> = {
+  Finance: "Payroll, transactions, and financial reporting",
+  Admin: "Employee records, leave approvals, and certificates",
+  Academics: "Schedules, notes, and academic examinations",
+};
+
 export function AccessSetupPage() {
   const { data: employees = [] } = useEmployees();
   const { employeeModuleAccess, setEmployeeModuleAccess, employeeCredentials, role, logActivity } =
@@ -220,25 +226,35 @@ export function AccessSetupPage() {
         </TabsList>
         <TabsContent value="access-control" className="access-setup-tab-content">
           <form className="hr-panel access-setup-form" onSubmit={saveAccess}>
-            <div className="hr-field">
-              <label htmlFor="access-employee">Employee ID</label>
-              <select
-                id="access-employee"
-                value={employeeId}
-                onChange={(event) => chooseEmployee(event.target.value)}
-                required
-              >
-                <option value="">Select an employee</option>
-                {manageableEmployees.map((employee) => (
-                  <option key={employee.id} value={employee.id}>
-                    {employee.code} · {employee.name}
-                  </option>
-                ))}
-              </select>
+            <div className="access-form-heading">
+              <span className="ats-eyebrow">ACCESS CONTROL</span>
+              <h3>Configure employee access</h3>
+              <p>Select an employee and assign the modules they are allowed to use.</p>
+            </div>
+
+            <div className="access-form-section">
+              <div className="hr-field access-employee-field">
+                <label htmlFor="access-employee">Employee</label>
+                <select
+                  id="access-employee"
+                  value={employeeId}
+                  onChange={(event) => chooseEmployee(event.target.value)}
+                  required
+                >
+                  <option value="">Select an employee</option>
+                  {manageableEmployees.map((employee) => (
+                    <option key={employee.id} value={employee.id}>
+                      {employee.code} · {employee.name}
+                    </option>
+                  ))}
+                </select>
+                <small>Existing module permissions will load automatically.</small>
+              </div>
             </div>
 
             <fieldset className="access-module-options">
               <legend>Module access</legend>
+              <p>Choose one or more modules for this employee.</p>
               {employeeModules.map((module) => (
                 <label className="access-module-option" key={module}>
                   <input
@@ -249,7 +265,7 @@ export function AccessSetupPage() {
                   />
                   <span>
                     <strong>{module}</strong>
-                    <small>Grant access to the {module} module</small>
+                    <small>{moduleDescriptions[module]}</small>
                   </span>
                 </label>
               ))}

@@ -1,13 +1,7 @@
 import { useState } from "react";
 import { CalendarDays, ChevronLeft, ChevronRight, Table2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useHR } from "./context";
 import { useEmployees } from "./db";
 
@@ -280,10 +274,6 @@ export function AttendancePage() {
         <DialogContent className="attendance-month-dialog">
           <DialogHeader>
             <DialogTitle>{selectedEmployeeName} attendance</DialogTitle>
-            <DialogDescription>
-              Review monthly attendance and daily check-in/check-out times. Logged shifts under four
-              hours count as half-days.
-            </DialogDescription>
           </DialogHeader>
           <div className="attendance-month-controls">
             <Button
@@ -321,7 +311,7 @@ export function AttendancePage() {
               ) : (
                 <CalendarDays aria-hidden="true" />
               )}
-              {attendanceView === "calendar" ? "Day-wise check-in / check-out" : "Back to calendar"}
+              {attendanceView === "calendar" ? "Day-wise" : "Calendar"}
             </Button>
           </div>
           <div

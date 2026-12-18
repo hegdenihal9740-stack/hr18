@@ -51,6 +51,17 @@ describe("Recruitment rules", () => {
     const screeningColumn = screen.getByRole("region", { name: "Screening candidates" });
     expect(within(screeningColumn).getByRole("button", { name: "Open Ananya Rao" })).toBeVisible();
     expect(within(screeningColumn).getByRole("button", { name: "Open Karan Shah" })).toBeVisible();
+    expect(within(screeningColumn).getByRole("button", { name: "Open Ishita Sen" })).toBeVisible();
+    expect(within(screeningColumn).getByRole("button", { name: "Open Dev Mehta" })).toBeVisible();
+    expect(within(screeningColumn).getByRole("button", { name: "Open Pooja Menon" })).toBeVisible();
+    expect(within(screeningColumn).getAllByRole("button", { name: /^Open / })).toHaveLength(11);
+    expect(within(screeningColumn).getByRole("button", { name: "Open Rhea Kapoor" })).toBeVisible();
+    expect(within(screeningColumn).getByRole("button", { name: "Open Kabir Sethi" })).toBeVisible();
+    expect(within(screeningColumn).getByRole("button", { name: "Open Maya Bose" })).toBeVisible();
+    expect(
+      within(screeningColumn).getByRole("button", { name: "Open Aarav Kulkarni" }),
+    ).toBeVisible();
+    expect(within(screeningColumn).getByRole("button", { name: "Open Tara Das" })).toBeVisible();
   });
 
   it("requires an interview date before moving a candidate and prepares contact invites", async () => {
@@ -67,8 +78,11 @@ describe("Recruitment rules", () => {
     const confirmMove = screen.getByRole("button", { name: "Confirm move to Interview" });
     expect(confirmMove).toBeDisabled();
     expect(screen.queryByLabelText("Phone for WhatsApp invite")).not.toBeInTheDocument();
-    fireEvent.change(screen.getByLabelText("Interview date & time"), {
-      target: { value: "2026-12-20T14:30" },
+    fireEvent.change(screen.getByLabelText("Interview date"), {
+      target: { value: "2026-12-20" },
+    });
+    fireEvent.change(screen.getByLabelText("Interview time"), {
+      target: { value: "14:30" },
     });
     expect(confirmMove).toBeEnabled();
     expect(
@@ -84,8 +98,11 @@ describe("Recruitment rules", () => {
     fireEvent.click(
       within(screeningColumn).getByRole("button", { name: "Move Ananya Rao to Interview" }),
     );
-    fireEvent.change(screen.getByLabelText("Interview date & time"), {
-      target: { value: "2026-12-20T14:30" },
+    fireEvent.change(screen.getByLabelText("Interview date"), {
+      target: { value: "2026-12-20" },
+    });
+    fireEvent.change(screen.getByLabelText("Interview time"), {
+      target: { value: "14:30" },
     });
     fireEvent.click(screen.getByRole("button", { name: "Confirm move to Interview" }));
 
@@ -143,6 +160,23 @@ describe("Recruitment rules", () => {
         employeeId: "ats-existing",
       }),
     ).toBe(false);
+  });
+  it("shows the Offer to Hired step and waits for an accepted offer", async () => {
+    renderBoard();
+    const offerColumn = screen.getByRole("region", { name: "Offer candidates" });
+    const hireButton = within(offerColumn).getByRole("button", { name: "Hire Rohan Kapoor" });
+    expect(hireButton).toBeEnabled();
+
+    fireEvent.click(within(offerColumn).getByRole("button", { name: "Open Rohan Kapoor" }));
+    const profile = await screen.findByRole("dialog");
+    fireEvent.change(within(profile).getByLabelText("Offer status"), {
+      target: { value: "Pending" },
+    });
+    fireEvent.click(within(profile).getByRole("button", { name: /Save changes/ }));
+
+    await waitFor(() =>
+      expect(within(offerColumn).getByRole("button", { name: "Hire Rohan Kapoor" })).toBeDisabled(),
+    );
   });
   it("confirms hiring and generates visible temporary credentials", async () => {
     renderBoard(true);

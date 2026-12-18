@@ -337,7 +337,7 @@ body::-webkit-scrollbar,
   font-weight: 600;
   line-height: 1.4;
   color: var(--foreground);
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 .hr-content h3 {
   font-size: 14px;
@@ -348,7 +348,7 @@ body::-webkit-scrollbar,
   align-items: center;
   gap: 6px;
   padding-bottom: 10px;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
   border-bottom: 1px solid var(--border);
 }
 .hr-tab {
@@ -367,6 +367,8 @@ body::-webkit-scrollbar,
   box-shadow: inset 0 -2px var(--primary);
 }
 .hr-add {
+  position: relative;
+  top: -4px;
   margin-left: auto;
   background: var(--hr-request-fill);
   color: var(--primary-foreground);
@@ -508,7 +510,7 @@ body::-webkit-scrollbar,
 .hr-form-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px 18px;
+  gap: 12px 14px;
 }
 .hr-field label {
   display: block;
@@ -544,7 +546,7 @@ body::-webkit-scrollbar,
   display: flex;
   justify-content: flex-end;
   gap: 12px;
-  margin-top: 24px;
+  margin-top: 12px;
   flex-wrap: wrap;
 }
 .hr-actions button {
@@ -554,20 +556,20 @@ body::-webkit-scrollbar,
 .hr-summary {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin-bottom: 28px;
+  gap: 12px;
+  margin-bottom: 12px;
 }
 .hr-summary article {
   border: 1px solid var(--border);
   background: var(--card);
   border-radius: 8px;
-  padding: 20px;
+  padding: 16px;
   box-shadow: var(--hr-glass-shadow);
 }
 .hr-summary h3 {
   font-size: 12px;
   color: var(--muted-foreground);
-  margin-bottom: 18px;
+  margin-bottom: 12px;
 }
 .hr-summary p {
   font-size: 24px;
@@ -649,7 +651,7 @@ body::-webkit-scrollbar,
   font-size: 12px;
 }
 .payroll-review-queue {
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 .payroll-request-list {
   display: grid;
@@ -659,7 +661,7 @@ body::-webkit-scrollbar,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
   padding: 12px;
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -700,7 +702,7 @@ body::-webkit-scrollbar,
 }
 .payroll-correction-note {
   max-width: 560px;
-  margin: 16px 0 0 auto;
+  margin: 12px 0 0 auto;
 }
 .payroll-correction-dialog {
   max-width: min(96vw, 1100px);
@@ -719,15 +721,39 @@ body::-webkit-scrollbar,
 }
 .access-setup-form {
   display: grid;
-  gap: 16px;
-  margin-bottom: 20px;
+  gap: 14px;
+  margin-bottom: 12px;
 }
-.access-setup-form .hr-field {
-  max-width: 420px;
+.access-form-heading {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.access-form-heading h3 {
+  margin: 5px 0 4px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.access-form-heading p {
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.access-form-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.access-setup-form .access-employee-field {
+  max-width: 520px;
+}
+.access-employee-field small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted-foreground);
+  font-size: 10px;
 }
 .access-setup-tabs {
   display: grid;
-  gap: 16px;
+  gap: 10px;
 }
 .access-setup-tab-list {
   justify-self: start;
@@ -737,16 +763,23 @@ body::-webkit-scrollbar,
   margin-top: 0;
 }
 .access-module-options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
   border: 0;
 }
 .access-module-options legend {
-  margin-bottom: 8px;
+  grid-column: 1 / -1;
+  margin-bottom: 2px;
   color: var(--muted-foreground);
   font-size: 12px;
   font-weight: 600;
+}
+.access-module-options > p {
+  grid-column: 1 / -1;
+  margin: -2px 0 2px;
+  color: var(--muted-foreground);
+  font-size: 11px;
 }
 .access-submodule-sections {
   padding-left: 16px;
@@ -756,12 +789,22 @@ body::-webkit-scrollbar,
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  min-width: 220px;
-  padding: 14px;
+  min-width: 0;
+  padding: 12px;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--card);
   cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+.access-module-option:hover {
+  border-color: color-mix(in oklab, var(--primary) 45%, var(--border));
+}
+.access-module-option:has(input:checked) {
+  border-color: color-mix(in oklab, var(--primary) 55%, var(--border));
+  background: color-mix(in oklab, var(--primary) 8%, var(--card));
 }
 .access-module-option input {
   width: 16px;
@@ -776,6 +819,11 @@ body::-webkit-scrollbar,
 .access-module-option small {
   color: var(--muted-foreground);
   font-size: 11px;
+}
+.access-setup-form > .hr-actions {
+  margin-top: 2px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
 }
 .access-assignment-panel {
   display: grid;
@@ -836,9 +884,12 @@ body::-webkit-scrollbar,
   .hr-topbar {
     flex-wrap: wrap;
     justify-content: center;
-    gap: 14px;
+    gap: 10px;
     border-radius: 20px;
     padding: 12px;
+  }
+  .access-module-options {
+    grid-template-columns: minmax(0, 1fr);
   }
   .hr-brand {
     justify-content: center;
@@ -937,8 +988,8 @@ body::-webkit-scrollbar,
   display: flex;
   flex-wrap: wrap;
   align-items: end;
-  gap: 1rem;
-  margin-bottom: 1rem;
+  gap: 12px;
+  margin-bottom: 12px;
 }
 .hr-toolbar h2 {
   margin-right: auto;
@@ -948,7 +999,7 @@ body::-webkit-scrollbar,
   border-radius: 0.75rem;
   background: var(--card);
   padding: 1rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 }
 .hr-panel h3 {
   font-weight: 600;
@@ -957,7 +1008,7 @@ body::-webkit-scrollbar,
 .hr-stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 1rem;
+  gap: 12px;
 }
 .hr-stat {
   display: flex;
@@ -974,7 +1025,7 @@ body::-webkit-scrollbar,
 .hr-bar-row {
   display: grid;
   grid-template-columns: 140px 1fr 140px;
-  gap: 1rem;
+  gap: 12px;
   align-items: center;
   padding: 0.4rem 0;
 }
@@ -999,9 +1050,9 @@ body::-webkit-scrollbar,
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 18px;
+  margin-bottom: 12px;
 }
 .ats-heading h2 {
   margin: 5px 0 0;
@@ -1015,14 +1066,14 @@ body::-webkit-scrollbar,
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   border-block: 1px solid var(--border);
-  margin-bottom: 18px;
+  margin-bottom: 12px;
 }
 .ats-metrics > div {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
-  padding: 18px 14px;
+  padding: 14px 12px;
 }
 .ats-metrics svg {
   color: var(--hr-teal);
@@ -1038,10 +1089,10 @@ body::-webkit-scrollbar,
 .ats-board {
   display: grid;
   grid-template-columns: repeat(6, minmax(220px, 1fr));
-  gap: 14px;
+  gap: 10px;
   overflow-x: auto;
   max-width: 100%;
-  padding-bottom: 18px;
+  padding-bottom: 12px;
   scrollbar-color: var(--secondary) transparent;
 }
 .ats-board-single {
@@ -1078,7 +1129,7 @@ body::-webkit-scrollbar,
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 14px 5px;
+  padding: 10px 5px;
   border-bottom: 2px solid var(--stage-color);
 }
 .ats-stage-dot {
@@ -1095,15 +1146,15 @@ body::-webkit-scrollbar,
 .ats-column-body {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding-top: 14px;
+  gap: 8px;
+  padding-top: 10px;
   min-height: 280px;
 }
 .ats-card {
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--card);
-  padding: 14px;
+  padding: 12px;
   transition: border-color 160ms;
 }
 .ats-card:hover {
@@ -1150,7 +1201,7 @@ body::-webkit-scrollbar,
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  margin-block: 16px 12px;
+  margin-block: 10px 8px;
   font-size: 10px;
   color: var(--muted-foreground);
 }
@@ -1165,7 +1216,7 @@ body::-webkit-scrollbar,
   align-items: center;
   gap: 8px;
   border-top: 1px solid var(--border);
-  padding-top: 8px;
+  padding-top: 6px;
   font-size: 10px;
   color: var(--muted-foreground);
   min-height: 38px;
@@ -1227,7 +1278,7 @@ body::-webkit-scrollbar,
 }
 .ats-profile-form h3,
 .ats-notes h3 {
-  margin: 24px 0 14px;
+  margin: 16px 0 10px;
   font-size: 14px;
   font-weight: 600;
 }
@@ -1239,7 +1290,7 @@ body::-webkit-scrollbar,
 .ats-note {
   border-left: 2px solid var(--hr-teal);
   padding-left: 12px;
-  margin-bottom: 16px;
+  margin-bottom: 10px;
   font-size: 13px;
   overflow-wrap: anywhere;
 }
@@ -1252,7 +1303,7 @@ body::-webkit-scrollbar,
   white-space: pre-wrap;
 }
 .ats-notes .hr-field {
-  margin-block: 18px 12px;
+  margin-block: 12px 8px;
 }
 .ats-create {
   max-height: 90dvh;
@@ -1378,14 +1429,14 @@ body::-webkit-scrollbar,
 .hr-dashboard {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 10px;
 }
 .dashboard-welcome {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  min-height: 220px;
-  padding: clamp(24px, 5vw, 46px);
+  min-height: 190px;
+  padding: clamp(18px, 3vw, 32px);
   border: 1px solid var(--border);
   border-radius: 18px;
   background:
@@ -1403,7 +1454,7 @@ body::-webkit-scrollbar,
 }
 .dashboard-welcome h2 {
   max-width: 560px;
-  margin: 11px 0 8px;
+  margin: 8px 0 6px;
   font-size: clamp(26px, 4vw, 38px);
   line-height: 1.15;
 }
@@ -1415,7 +1466,7 @@ body::-webkit-scrollbar,
 .dashboard-welcome-link {
   display: inline-flex;
   gap: 8px;
-  margin-top: 20px;
+  margin-top: 12px;
   border-color: oklch(1 0 0 / 0.18);
   background: oklch(1 0 0 / 0.06);
   color: var(--foreground);
@@ -1468,7 +1519,7 @@ body::-webkit-scrollbar,
 .dashboard-metrics {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
+  gap: 10px;
 }
 .dashboard-metric {
   --metric-color: var(--primary);
@@ -1477,7 +1528,7 @@ body::-webkit-scrollbar,
   align-items: center;
   gap: 3px 12px;
   min-height: 118px;
-  padding: 18px 16px;
+  padding: 14px;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--card);
@@ -1537,7 +1588,7 @@ body::-webkit-scrollbar,
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   align-items: stretch;
-  gap: 14px;
+  gap: 10px;
 }
 .dashboard-lower > .dashboard-panel {
   display: flex;
@@ -1547,7 +1598,7 @@ body::-webkit-scrollbar,
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
   margin-bottom: -8px;
 }
 .dashboard-section-heading h2 {
@@ -1566,11 +1617,11 @@ body::-webkit-scrollbar,
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
-  gap: 14px;
+  gap: 10px;
 }
 .dashboard-panel {
   min-width: 0;
-  padding: 22px;
+  padding: 16px;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--card);
@@ -1765,7 +1816,7 @@ body::-webkit-scrollbar,
 }
 .dashboard-text-link {
   height: auto;
-  margin: 16px 0 0 -10px;
+  margin: 10px 0 0 -10px;
   padding: 8px 10px;
   gap: 8px;
   color: var(--primary);
@@ -1775,7 +1826,7 @@ body::-webkit-scrollbar,
   display: flex;
   align-items: baseline;
   gap: 10px;
-  margin-top: 20px;
+  margin-top: 12px;
 }
 .dashboard-progress-copy strong {
   color: var(--hr-success);
@@ -1797,13 +1848,19 @@ body::-webkit-scrollbar,
 .employee-page {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 8px;
+}
+.employee-page > .hr-export {
+  display: flex;
+  align-items: center;
+  align-self: flex-end;
+  gap: 8px;
 }
 .employee-intro {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 20px;
+  gap: 12px;
 }
 .employee-intro h2 {
   margin: 7px 0 4px;
@@ -1854,7 +1911,7 @@ body::-webkit-scrollbar,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
   padding: 14px;
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -2038,7 +2095,7 @@ body::-webkit-scrollbar,
 .attendance-page {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 9px;
 }
 .time-off-toolbar {
   display: flex;
@@ -2064,7 +2121,7 @@ body::-webkit-scrollbar,
 .time-off-balances {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  gap: 10px;
 }
 .time-off-balance {
   display: flex;
@@ -2097,8 +2154,8 @@ body::-webkit-scrollbar,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 18px;
+  gap: 10px;
+  margin-bottom: 12px;
 }
 .time-off-section-heading h3 {
   margin: 4px 0 0;
@@ -2128,7 +2185,7 @@ body::-webkit-scrollbar,
 .attendance-list-actions {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
 }
 .attendance-list-actions > span {
   color: var(--muted-foreground);
@@ -2154,6 +2211,8 @@ body::-webkit-scrollbar,
   width: min(820px, calc(100vw - 24px));
   max-width: 820px;
   max-height: 85dvh;
+  gap: 10px;
+  padding: 20px;
   overflow-y: auto;
 }
 .attendance-month-controls {
@@ -2440,14 +2499,14 @@ button.attendance-calendar-day:focus-visible {
 .onboarding-page {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 9px;
 }
 .onboarding-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
-  padding: 20px;
+  gap: 12px;
+  padding: 16px;
   border: 1px solid var(--border);
   border-radius: 14px;
   background:
@@ -2482,7 +2541,7 @@ button.attendance-calendar-day:focus-visible {
   font-size: 10px;
 }
 .onboarding-overview {
-  padding: 16px 18px;
+  padding: 12px 14px;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--card);
@@ -2505,8 +2564,8 @@ button.attendance-calendar-day:focus-visible {
   display: grid;
   grid-template-columns: 32px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 14px;
-  padding: 16px;
+  gap: 10px;
+  padding: 12px;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--card);
@@ -3436,7 +3495,7 @@ body::before {
   display: block;
   width: 100%;
   min-height: 100dvh;
-  padding: 72px clamp(16px, 2vw, 28px) 24px;
+  padding: 64px clamp(12px, 1.5vw, 20px) 16px;
 }
 .hr-sidebar,
 .hr-mobile-topbar,
@@ -3506,7 +3565,7 @@ body::before {
 }
 @media (max-width: 820px) {
   .hr-shell {
-    padding: 76px 12px 12px;
+    padding: 64px 8px 8px;
   }
   .hr-main {
     width: 100%;
@@ -3523,7 +3582,7 @@ body::before {
 }
 @media (max-width: 480px) {
   .hr-shell {
-    padding: 68px 9px 9px;
+    padding: 60px 7px 7px;
   }
   .hr-bottom-tabs {
     height: 56px;
@@ -3537,7 +3596,7 @@ body::before {
 .reports-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 10px;
 }
 .report-chart {
   min-width: 0;
@@ -3550,7 +3609,7 @@ body::before {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 14px;
+  gap: 10px;
   min-height: 49px;
   margin-bottom: 8px;
 }
@@ -3797,22 +3856,6 @@ body::before {
   background: var(--accent);
   font-size: 11px;
 }
-.hr-keyboard-hint {
-  margin-left: auto;
-}
-.hr-keyboard-hint kbd {
-  display: inline-grid;
-  width: 20px;
-  height: 20px;
-  margin-right: 4px;
-  place-items: center;
-  border: 1px solid var(--border);
-  border-bottom-width: 2px;
-  border-radius: 5px;
-  background: var(--muted);
-  color: var(--foreground);
-  font-size: 11px;
-}
 button,
 a,
 input,
@@ -3843,15 +3886,12 @@ textarea:focus-visible,
 .ats-card-footer button {
   min-height: 36px;
 }
-.hr-field input:invalid,
-.hr-field select:invalid,
-.hr-field textarea:invalid {
+.hr-field input:user-invalid,
+.hr-field select:user-invalid,
+.hr-field textarea:user-invalid {
   border-color: color-mix(in oklab, var(--destructive) 55%, var(--input));
 }
 @media (max-width: 820px) {
-  .hr-keyboard-hint {
-    display: none;
-  }
   .hr-page-context {
     margin-left: 2px;
     flex-wrap: wrap;
